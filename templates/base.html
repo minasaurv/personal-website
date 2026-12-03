@@ -1,0 +1,61 @@
+{% load static icons %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MinasaurV{% endblock %}</title>
+  <meta name="description" content="{% block description %}Mina Conyers is a Full Stack Developer and Computer Science student. Explore her projects, experience, and ways to connect.{% endblock %}">
+  <meta name="keywords" content="{% block keywords %}Mina Conyers, MinasaurV, Full Stack Developer, Computer Science, Portfolio{% endblock %}">
+  <link rel="canonical" href="{% block canonical %}https://minasaur.com/{{ request.path|slice:"1:" }}{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}MinasaurV{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Mina Conyers is a Full Stack Developer and Computer Science student.{% endblock %}">
+  <meta property="og:url" content="{% block og_url %}https://minasaur.com/{{ request.path|slice:"1:" }}{% endblock %}">
+  <meta property="og:image" content="https://minasaur.com/static/images/portrait.png">
+  <meta name="theme-color" content="#581c87">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" href="{% static 'images/favicon/favicon-96x96.png' %}" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon/favicon.svg' %}">
+  <link rel="shortcut icon" href="{% static 'images/favicon/favicon.ico' %}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/favicon/apple-touch-icon.png' %}">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}?v=2">
+  <link rel="stylesheet" href="{% get_static_prefix %}css/home-layout.css?v=14">
+  <link rel="stylesheet" href="{% static 'vendor/fontawesome/css/all.min.css' %}">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="app-shell" class="min-h-screen flex flex-col bg-gradient-to-b from-purple-900 to-black relative overflow-y-auto">
+    <header class="w-full bg-gradient-to-r from-purple-900/80 via-indigo-900/80 to-teal-900/80 backdrop-blur sticky top-0 z-50 shadow-lg">
+      <nav class="max-w-5xl mx-auto flex items-center justify-between px-4 py-2 md:px-6 md:py-4" aria-label="Primary">
+        <a href="{% url 'home' %}" class="flex items-center gap-3 group" aria-label="MinasaurV home">
+          <img src="{% static 'images/MinasaurV_Wordmark.svg' %}" alt="MinasaurV" width="280" height="56" class="h-10 md:h-12 lg:h-14 object-contain drop-shadow-lg group-hover:scale-105 transition-transform duration-200">
+        </a>
+        <details class="md:hidden navigation-menu">
+          <summary aria-label="Toggle navigation menu" class="menu-summary">
+          </summary>
+          <div class="mobile-navigation">
+            <ul class="flex flex-row flex-wrap justify-center items-center gap-4 py-3">
+              {% include "partials/nav_links.html" %}
+            </ul>
+          </div>
+        </details>
+        <ul class="hidden md:flex gap-6">
+          {% include "partials/nav_links.html" %}
+        </ul>
+      </nav>
+    </header>
+    <div id="bubbles" aria-hidden="true"></div>
+    {% block content %}{% endblock %}
+    <footer class="mt-auto w-full text-center py-4 bg-transparent text-purple-200 font-medium shadow-inner z-10 relative">
+      <div class="flex flex-col md:flex-row items-center justify-center gap-3 md:gap-8">
+        <span>© {% now "Y" %} Mina Conyers</span>
+        <a href="https://github.com/MinasaurV" target="_blank" rel="noopener noreferrer" class="footer-link">{% icon "github" %} GitHub <span class="sr-only">(opens in a new tab)</span></a>
+        <a href="https://discord.com/users/1109635837588680764" target="_blank" rel="noopener noreferrer" class="footer-link">{% icon "discord" %} Discord <span class="sr-only">(opens in a new tab)</span></a>
+        <a href="https://linkedin.com/in/minasaur" target="_blank" rel="noopener noreferrer" class="footer-link">{% icon "linkedin" %} LinkedIn <span class="sr-only">(opens in a new tab)</span></a>
+        <a href="https://bsky.app/profile/did:plc:csjvgp2zdyngtwf7s5zlt4fc" target="_blank" rel="noopener noreferrer" class="footer-link">{% icon "bluesky" %} Bluesky <span class="sr-only">(opens in a new tab)</span></a>
+      </div>
+    </footer>
+  </div>
+  <script src="{% static 'js/bubbles.js' %}" defer></script>
+</body>
+</html>

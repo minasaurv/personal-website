@@ -1,0 +1,38 @@
+{% extends "admin/base_site.html" %}
+{% load i18n todo_tags %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <style>
+    .todo-chalkboard { margin-bottom: 24px; padding: 18px 20px; border: 1px solid #cbd5e1; border-radius: 8px; background: #17352f; color: #f0fdf4; }
+    .todo-chalkboard__title { margin: 0 0 12px; font-size: 18px; }
+    .todo-chalkboard__list { margin: 0; padding: 0; list-style: none; }
+    .todo-chalkboard__item { display: flex; gap: 8px; margin: 6px 0; }
+    .todo-chalkboard__item--completed { opacity: .6; text-decoration: line-through; }
+    .todo-chalkboard__manage { margin: 12px 0 0; }
+    .todo-chalkboard__link { color: #bbf7d0; }
+  </style>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  {% todo_items 8 as todos %}
+  {% if todos %}
+  <div class="todo-chalkboard">
+    <h2 class="todo-chalkboard__title">TODO Chalkboard</h2>
+    <ul class="todo-chalkboard__list">
+      {% for item in todos %}
+      <li class="todo-chalkboard__item">
+        <span aria-hidden="true">{% if item.completed %}✓{% else %}○{% endif %}</span>
+        <span class="{% if item.completed %}todo-chalkboard__item--completed{% endif %}">{{ item.text }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="todo-chalkboard__manage">
+      <a href="{% url 'admin:portfolio_todoitem_changelist' %}" class="todo-chalkboard__link">Manage TODO items</a>
+    </p>
+  </div>
+  {% endif %}
+  {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+</div>
+{% endblock %}

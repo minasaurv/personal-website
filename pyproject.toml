@@ -1,0 +1,12 @@
+[tool.ruff]
+target-version = "py313"
+line-length = 88
+extend-exclude = [
+    "node_modules",
+    "staticfiles",
+    "media",
+    "portfolio/migrations",
+]
+
+[tool.ruff.format]
+quote-style = "double"

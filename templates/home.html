@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% load static icons %}
+
+{% block title %}MinasaurV{% endblock %}
+{% block description %}Mina Conyers is a Full Stack Developer at Cold Brew Code and a Computer Science student at Ozarks Tech. Explore her projects, experience, and ways to connect.{% endblock %}
+
+{% block content %}
+<main id="main-content" tabindex="-1" class="home-main z-10 relative">
+  <section class="hero-panel" aria-labelledby="profile-name">
+    <div class="hero-identity">
+      <img src="{% static 'images/portrait.png' %}" alt="Portrait of Mina Conyers" class="portrait">
+      <div>
+        <div class="hero-name-row">
+          <h1 id="profile-name" class="hero-name">Mina Conyers</h1>
+          <a href="https://en.pronouns.page/@minasaur" target="_blank" rel="noopener noreferrer" class="pronouns" title="Pronouns: she/her">
+            she/her
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+        </div>
+        <p class="hero-role">Full Stack Developer <span>@ <a href="https://coldbrewcode.dev/" target="_blank" rel="noopener noreferrer" class="inline-link">Cold Brew Code<span class="sr-only"> (opens in a new tab)</span></a></span></p>
+        <p class="hero-role">Computer Science Student & Web Services Assistant <span>@ <a href="https://ozarkstech.edu/" target="_blank" rel="noopener noreferrer" class="inline-link">Ozarks Tech<span class="sr-only"> (opens in a new tab)</span></a></span></p>
+        <p class="hero-location">{% icon "location" %} Springfield, MO</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="home-layout">
+    <div class="home-primary">
+      <section class="content-card about-card animate-fade-in" aria-labelledby="about-heading">
+        <div class="card-heading-row">
+          <div>
+            <p class="eyebrow">Profile</p>
+            <h2 id="about-heading" class="section-heading text-purple-300">About Me</h2>
+          </div>
+        </div>
+        <div class="about-grid">
+          <article>
+            <h3 class="subheading text-teal-200">Who I am</h3>
+            <p class="body-text mb-4">Hi! I'm Mina, a Computer Science student at <a href="https://ozarkstech.edu/" target="_blank" rel="noopener noreferrer" class="inline-link">Ozarks Technical Community College<span class="sr-only"> (opens in a new tab)</span></a> and a Full Stack Developer at <a href="https://coldbrewcode.dev/" target="_blank" rel="noopener noreferrer" class="inline-link">Cold Brew Code<span class="sr-only"> (opens in a new tab)</span></a>. I'm passionate about building software that is intuitive, accessible, and enjoyable to use.</p>
+          </article>
+          <article>
+            <h3 class="subheading text-purple-200">What I build</h3>
+            <p class="body-text mb-4">I design and develop web applications, databases, and software tools with a focus on usability, accessibility, and maintainability. My experience includes working with C#, Python, JavaScript, SQL, React, ASP.NET, Django, and modern web development practices.</p>
+          </article>
+          <article>
+            <h3 class="subheading text-indigo-200">Professional Experience</h3>
+            <p class="body-text mb-4">As a Full Stack Developer at <a href="https://coldbrewcode.dev/" target="_blank" rel="noopener noreferrer" class="inline-link">Cold Brew Code<span class="sr-only"> (opens in a new tab)</span></a>, I help design and develop web applications and software products as part of a small development team. My work spans full-stack development, UI/UX design, and accessibility, with an emphasis on building usable, inclusive experiences.</p>
+            <p class="body-text mb-4">At <a href="https://ozarkstech.edu/" target="_blank" rel="noopener noreferrer" class="inline-link">Ozarks Tech<span class="sr-only"> (opens in a new tab)</span></a>, I work in Web Services, contributing to the maintenance and improvement of the college's website. I've been involved in a large-scale WordPress migration involving more than 8,000 webpages, along with ongoing accessibility testing, remediation, and improvements.</p>
+          </article>
+          <article>
+            <h3 class="subheading text-fuchsia-200">Community &amp; Leadership</h3>
+            <p class="body-text mb-4">I'm an active member of the Springfield technology community, participating in <a href="https://www.sgf.dev/" target="_blank" rel="noopener noreferrer" class="inline-link">Springfield Devs<span class="sr-only"> (opens in a new tab)</span></a> meetups and SGFSEC. I'm also a member of the <a href="https://www.accessibilityassociation.org/" target="_blank" rel="noopener noreferrer" class="inline-link">International Association of Accessibility Professionals (IAAP)<span class="sr-only"> (opens in a new tab)</span></a>, connecting with the broader accessibility community and continuing to develop my expertise in digital accessibility.</p>
+            <p class="body-text mb-4">Previously, I served as President of <a href="https://www.tech2gether.net/" target="_blank" rel="noopener noreferrer" class="inline-link">Tech2Gether<span class="sr-only"> (opens in a new tab)</span></a> and as Website Project Lead, contributing to the organization's online presence and leading the officer team to successfully plan and execute monthly meetings, workshops, and fundraisers.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-card projects-card animate-fade-in delay-200" aria-labelledby="projects-heading">
+        <div class="card-heading-row">
+          <div>
+            <p class="eyebrow">Project spotlight</p>
+            <h2 id="projects-heading" class="section-heading text-purple-300">My Projects</h2>
+          </div>
+          <a href="{% url 'projects' %}" class="text-link">View all projects <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="project-feature-list">
+          {% for project in projects %}
+          <li class="project-list-item">
+            {% if project.featured_image %}
+            <img src="{{ project.featured_image.url }}" alt="{{ project.title }} thumbnail" class="project-thumbnail">
+            {% endif %}
+            <div class="project-details">
+              <h3 class="project-title">{{ project.title }}</h3>
+              <div class="project-tags">
+                {% for technology in project.technology_list %}
+                <span class="tag">{{ technology }}</span>
+                {% endfor %}
+              </div>
+              <p class="body-text project-description">{{ project.short_description }}</p>
+            </div>
+            <div class="project-actions">
+              {% if project.project_url %}
+              <a href="{{ project.project_url }}" target="_blank" rel="noopener noreferrer" class="project-button">
+                Visit
+                <span class="sr-only">{{ project.title }} (opens in a new tab)</span>
+              </a>
+              {% endif %}
+              {% if project.github_url %}
+              <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="project-button project-button-secondary" aria-label="GitHub repository for {{ project.title }} (opens in a new tab)">GitHub</a>
+              {% endif %}
+            </div>
+          </li>
+          {% empty %}
+          <li class="body-text">Published projects will appear here.</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="content-card skills-card animate-fade-in delay-400" aria-labelledby="skills-heading">
+        <div class="card-heading-row">
+          <div>
+            <p class="eyebrow">Toolkit</p>
+            <h2 id="skills-heading" class="section-heading text-teal-300">Skills &amp; Tools</h2>
+          </div>
+        </div>
+        <div class="skills-grid">
+          {% for group in skill_groups %}
+          <div>
+            <h3 class="subheading {% cycle 'text-purple-200' 'text-teal-200' 'text-indigo-200' 'text-pink-200' 'text-green-200' 'text-fuchsia-200' %}">{{ group.title }}</h3>
+            <div class="skill-list">{% for skill in group.skills %}<span class="skill-tag">{{ skill }}</span>{% endfor %}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="content-card faq-card animate-fade-in delay-500" aria-labelledby="faq-heading">
+        <div class="card-heading-row">
+          <div>
+            <p class="eyebrow">FAQs</p>
+            <h2 id="faq-heading" class="section-heading text-green-300">Frequently Asked Questions</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="faq"><summary>What is Cold Brew Code?</summary><p><a href="https://coldbrewcode.dev/" target="_blank" rel="noopener noreferrer" class="inline-link">Cold Brew Code<span class="sr-only"> (opens in a new tab)</span></a> is a software development company focused on delivering practical software solutions to clients. I'm involved in developing the company's web presence and helping shape its technical direction, with an emphasis on usability, maintainability, and accessibility.</p></details>
+          <details class="faq"><summary>What kind of projects do you enjoy working on?</summary><p>I enjoy building practical, user-focused applications that solve real-world problems. My interests include full-stack web development, UI/UX design, and creating accessible digital experiences. I especially enjoy projects that combine thoughtful design with well-structured, maintainable code.</p></details>
+          <details class="faq"><summary>How do you approach learning new technologies?</summary><p>I learn by building. I enjoy experimenting with unfamiliar technologies, applying them to practical projects, and refining my work through iteration and feedback. I believe hands-on experience is one of the best ways to develop a deeper understanding of new tools and concepts.</p></details>
+          <details class="faq"><summary>How do you approach web accessibility?</summary><p>I believe accessibility should be considered throughout the development process, not treated as an afterthought or just another box to check. It's about creating inclusive experiences that allow everyone to interact with technology independently and confidently. I'm continually expanding my knowledge of accessibility guidelines and best practices, with the goal of making accessibility an integral part of how I build.</p></details>
+          <details class="faq"><summary>How do you approach writing and maintaining documentation?</summary><p>I aim to write clear, concise, and useful documentation that helps developers understand how a project works. Good documentation should make systems easier to maintain, reduce unnecessary friction, and support the people who work with them in the future.</p></details>
+          <details class="faq"><summary>What are your future career goals?</summary><p>I'm interested in building a career at the intersection of software development, user experience, and accessibility. My goal is to create technology that is not only functional and thoughtfully designed but also accessible to as many people as possible.</p></details>
+        </div>
+      </section>
+    </div>
+
+    <aside class="home-secondary" aria-label="Profile sidebar">
+      <section class="content-card connect-card animate-fade-in delay-600" aria-labelledby="connect-heading">
+        <p class="eyebrow">Let's connect</p>
+        <h2 id="connect-heading" class="section-heading text-pink-300">Social Links</h2>
+        <p class="body-text mb-4">I'm always excited to learn something new, take on interesting challenges, and connect with others passionate about technology.</p>
+        <div class="connect-list">
+          <a href="https://discord.com/users/1109635837588680764" target="_blank" rel="noopener noreferrer" class="connect-link">{% icon "discord" %} Discord <span class="sr-only">(opens in a new tab)</span></a>
+          <a href="https://www.linkedin.com/in/minasaur" target="_blank" rel="noopener noreferrer" class="connect-link">{% icon "linkedin" %} LinkedIn <span class="sr-only">(opens in a new tab)</span></a>
+          <a href="mailto:mina@minasaur.com" class="connect-link">{% icon "email" %} Email</a>
+          <a href="https://bsky.app/profile/did:plc:csjvgp2zdyngtwf7s5zlt4fc" target="_blank" rel="noopener noreferrer" class="connect-link">{% icon "bluesky" %} Bluesky <span class="sr-only">(opens in a new tab)</span></a>
+        </div>
+      </section>
+
+      <section class="chalkboard-card content-card animate-fade-in delay-300" aria-labelledby="todo-heading">
+        <div class="chalkboard-heading">
+          <h2 id="todo-heading" class="section-heading">What I'm Working On</h2>
+        </div>
+        {% if todo_items %}
+        <ul class="chalkboard-list">
+          {% for item in todo_items %}
+          <li class="{% if item.completed %}completed{% endif %}">
+            <span class="chalkboard-mark" aria-hidden="true">{% if item.completed %}✓{% else %}○{% endif %}</span>
+            <span>{{ item.text }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="chalkboard-empty">The board is clear.</p>
+        {% endif %}
+      </section>
+
+      <section class="content-card github-card animate-fade-in delay-300" aria-labelledby="github-heading">
+        <p class="eyebrow">Recent activity</p>
+        <h2 id="github-heading" class="section-heading text-indigo-300">GitHub Activity</h2>
+        {% if github_error %}
+        <p class="text-yellow-300">{{ github_error }}</p>
+        {% elif github_activity %}
+        <ul class="github-list">
+          {% for event in github_activity %}
+          <li class="github-item">
+            <a href="{{ event.repo_url }}" target="_blank" rel="noopener noreferrer" class="github-repo">{{ event.repo_name }} <span class="sr-only">(opens in a new tab)</span></a>
+            <span class="github-type">{{ event.type }}</span>
+            <time class="github-time">{{ event.relative }}</time>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="body-text">No recent public activity.</p>
+        {% endif %}
+        <a href="https://github.com/MinasaurV" target="_blank" rel="noopener noreferrer" class="text-link github-profile">{% icon "github" %} View GitHub Profile <span aria-hidden="true">→</span></a>
+      </section>
+    </aside>
+  </div>
+</main>
+{% endblock %}
