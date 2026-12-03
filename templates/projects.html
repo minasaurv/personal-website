@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static icons %}
+
+{% block title %}Projects | MinasaurV{% endblock %}
+{% block description %}Explore projects by Mina Conyers, a Full Stack Developer and Computer Science student.{% endblock %}
+{% block og_title %}Projects | MinasaurV{% endblock %}
+
+{% block content %}
+<main id="main-content" tabindex="-1" class="projects-main z-10 relative">
+  <header class="projects-hero animate-fade-in">
+    <div class="projects-hero-copy">
+      <p class="eyebrow">Portfolio</p>
+      <h1 class="projects-title">My Projects</h1>
+      <p class="projects-intro">A selection of things I've designed and built, from client work to personal experiments.</p>
+    </div>
+    <dl class="projects-stats">
+      <div class="projects-stat">
+        <dt>Projects</dt>
+        <dd>{{ projects|length }}</dd>
+      </div>
+      {% if categories %}
+      <div class="projects-stat projects-stat-wide">
+        <dt>Categories</dt>
+        <dd>
+          <ul class="projects-categories">
+            {% for category in categories %}<li>{{ category }}</li>{% endfor %}
+          </ul>
+        </dd>
+      </div>
+      {% endif %}
+    </dl>
+  </header>
+
+  <ol class="showcase">
+    {% for project in projects %}
+    <li class="showcase-item animate-fade-in">
+      <article class="showcase-article" aria-labelledby="project-{{ project.slug }}">
+        <div class="showcase-media">
+          <div class="showcase-frame">
+            <div class="showcase-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            {% if project.featured_image %}
+            <img src="{{ project.featured_image.url }}" alt="{{ project.title }} thumbnail" loading="lazy">
+            {% endif %}
+          </div>
+        </div>
+        <div class="showcase-content">
+          <p class="eyebrow">{{ project.category }}{% if project.date_completed %} &middot; <time datetime="{{ project.date_completed|date:'Y-m-d' }}">{{ project.date_completed|date:"F Y" }}</time>{% endif %}</p>
+          <h2 id="project-{{ project.slug }}" class="showcase-title">{{ project.title }}</h2>
+          <p class="showcase-description">{{ project.short_description }}</p>
+          <div class="showcase-tags">
+            {% for technology in project.technology_list %}<span class="tag">{{ technology }}</span>{% endfor %}
+          </div>
+          <div class="showcase-actions">
+            {% if project.project_url %}<a href="{{ project.project_url }}" target="_blank" rel="noopener noreferrer" class="project-button">{% icon "external-link" %} Visit<span class="sr-only"> {{ project.title }} (opens in a new tab)</span></a>{% endif %}
+            {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="project-button project-button-secondary">{% icon "github" %} GitHub<span class="sr-only"> for {{ project.title }} (opens in a new tab)</span></a>{% endif %}
+          </div>
+        </div>
+      </article>
+    </li>
+    {% empty %}
+    <li class="projects-empty">Published projects will appear here.</li>
+    {% endfor %}
+  </ol>
+</main>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% load icons %}
+<li>
+  <a href="{% url 'home' %}" class="nav-link{% if request.resolver_match.url_name == 'home' %} active{% endif %}">{% icon "home" %} Home</a>
+</li>
+<li>
+  <a href="{% url 'projects' %}" class="nav-link{% if request.resolver_match.url_name == 'projects' %} active{% endif %}">{% icon "projects" %} Projects</a>
+</li>

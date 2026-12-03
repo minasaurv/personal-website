@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load icons %}
+{% block title %}404 - Not Found | MinasaurV{% endblock %}
+{% block description %}The page you are looking for does not exist.{% endblock %}
+
+{% block content %}
+<main id="main-content" tabindex="-1" class="error-main z-10 relative">
+  <section class="error-card" aria-labelledby="error-title">
+    <div class="error-code" aria-hidden="true">404</div>
+    <p class="eyebrow error-eyebrow">Lost in the digital void</p>
+    <h1 id="error-title" class="error-title">Page Not Found</h1>
+    <p class="error-description">
+      This page may have moved, changed names, or never existed.
+    </p>
+    <div class="error-actions">
+      <a href="{% url 'home' %}" class="error-primary-action">
+        {% icon "home" %}
+        Back to Home
+      </a>
+    </div>
+  </section>
+</main>
+{% endblock %}
