@@ -13,7 +13,7 @@ SECRET_KEY = env("DJANGO_SECRET_KEY", default="django-insecure-local-development
 DEBUG = env("DEBUG")
 ALLOWED_HOSTS = [
     host.strip()
-    for host in env("ALLOWED_HOSTS", default="localhost,127.0.0.1").split(",")
+    for host in env("ALLOWED_HOSTS", default="localhost,127.0.0.1,minasaur.com").split(",")
     if host.strip()
 ]
 CSRF_TRUSTED_ORIGINS = [
