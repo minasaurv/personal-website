@@ -144,6 +144,37 @@
         </div>
       </section>
 
+      {% if badges %}
+      <section class="content-card badge-showcase-card" aria-labelledby="badge-showcase-heading">
+        <p class="eyebrow">Badges</p>
+        <h2 id="badge-showcase-heading" class="section-heading text-teal-300">Badge Showcase</h2>
+        <ul class="badge-showcase-grid">
+          {% for badge in badges %}
+          <li class="badge-showcase-item">
+            <figure class="badge-showcase-item-figure">
+              {% if badge.badge_url %}
+              <a href="{{ badge.badge_url }}" target="_blank" rel="noopener noreferrer" class="badge-image-frame" aria-label="View {{ badge.title }} details (opens in a new tab)">
+                {% if badge.image %}<img src="{{ badge.image.url }}" alt="{{ badge.image_alt_text }}" class="badge-image" width="176" height="176" loading="lazy" decoding="async">{% elif badge.image_url %}<img src="{{ badge.image_url }}" alt="{{ badge.image_alt_text }}" class="badge-image" width="176" height="176" loading="lazy" decoding="async">{% endif %}
+              </a>
+              {% else %}
+              <div class="badge-image-frame">
+                {% if badge.image %}<img src="{{ badge.image.url }}" alt="{{ badge.image_alt_text }}" class="badge-image" width="176" height="176" loading="lazy" decoding="async">{% elif badge.image_url %}<img src="{{ badge.image_url }}" alt="{{ badge.image_alt_text }}" class="badge-image" width="176" height="176" loading="lazy" decoding="async">{% endif %}
+              </div>
+              {% endif %}
+              <figcaption class="badge-caption">
+                <h3 class="subheading text-teal-200">{{ badge.title }}</h3>
+                {% if badge.description %}<p class="body-text">{{ badge.description }}</p>{% endif %}
+                {% if badge.date_obtained %}<p class="badge-date">Obtained: <time datetime="{{ badge.date_obtained|date:'Y-m-d' }}">{{ badge.date_obtained|date:"F j, Y" }}</time></p>{% endif %}
+                {% if badge.expiration_date %}<p class="badge-date">Expires: <time datetime="{{ badge.expiration_date|date:'Y-m-d' }}">{{ badge.expiration_date|date:"F j, Y" }}</time></p>{% endif %}
+                {% if badge.badge_url %}<a href="{{ badge.badge_url }}" target="_blank" rel="noopener noreferrer" class="text-link">View details <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a>{% endif %}
+              </figcaption>
+            </figure>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
       <section class="chalkboard-card content-card animate-fade-in delay-300" aria-labelledby="todo-heading">
         <div class="chalkboard-heading">
           <h2 id="todo-heading" class="section-heading">What I'm Working On</h2>

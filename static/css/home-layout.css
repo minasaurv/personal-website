@@ -171,6 +171,92 @@
   gap: 0.25rem 2rem;
 }
 
+.badge-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge-showcase-item {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(196, 181, 253, 0.24);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, rgba(30, 27, 75, 0.62), rgba(15, 23, 42, 0.68));
+  box-shadow: 0 10px 24px rgba(8, 3, 30, 0.28);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.badge-showcase-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(153, 246, 228, 0.42);
+  box-shadow: 0 14px 30px rgba(8, 3, 30, 0.38);
+}
+
+.badge-showcase-item-figure {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+}
+
+.badge-image-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  transition: transform 0.2s;
+}
+
+.badge-image-frame:hover {
+  transform: translateY(-2px);
+}
+
+.badge-image-frame:focus-visible {
+  outline: 2px solid #99f6e4;
+  outline-offset: 3px;
+}
+
+.badge-image {
+  display: block;
+  width: 11rem;
+  height: 11rem;
+  object-fit: contain;
+}
+
+.badge-caption {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.badge-caption .subheading {
+  margin-bottom: 0.5rem;
+}
+
+.badge-caption .body-text {
+  margin-bottom: 0.75rem;
+}
+
+.badge-date {
+  margin: 0 0 0.5rem;
+  color: #cbd5e1;
+  font-size: 0.875rem;
+}
+
+.badge-caption .text-link {
+  margin-top: auto;
+}
+
 .about-grid article {
   min-width: 0;
   padding: 0.75rem 0;
@@ -733,6 +819,7 @@
 
   .about-card { order: 1; }
   .connect-card { order: 2; }
+  .badge-showcase-card { order: 2; }
   .projects-card { order: 3; }
   .chalkboard-card { order: 4; }
   .github-card { order: 5; }

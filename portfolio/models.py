@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.urls import reverse
 from django.utils.text import slugify
@@ -88,3 +89,38 @@ class TodoItem(models.Model):
 
     def __str__(self):
         return self.text
+
+
+class Badge(models.Model):
+    title = models.CharField(max_length=200)
+    image = models.ImageField(
+        upload_to="badges/",
+        blank=True,
+        help_text="Upload a badge image or use the public image URL below.",
+    )
+    image_url = models.URLField(
+        blank=True,
+        help_text="Optional public image URL if you are not uploading an image.",
+    )
+    image_alt_text = models.CharField(max_length=200)
+    badge_url = models.URLField(blank=True, help_text="Link to the badge details.")
+    description = models.TextField(blank=True)
+    date_obtained = models.DateField(blank=True, null=True)
+    expiration_date = models.DateField(blank=True, null=True)
+    display_order = models.PositiveIntegerField(default=100)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ("display_order", "title")
+        verbose_name = "badge"
+        verbose_name_plural = "badges"
+
+    def __str__(self):
+        return self.title
+
+    def clean(self):
+        super().clean()
+        if not self.image and not self.image_url:
+            raise ValidationError(
+                {"image_url": "Upload a badge image or provide a public image URL."}
+            )

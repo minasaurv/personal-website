@@ -6,7 +6,7 @@ from urllib.request import Request, urlopen
 from django.core.cache import cache
 from django.shortcuts import render
 
-from .models import PortfolioItem, TodoItem
+from .models import Badge, PortfolioItem, TodoItem
 from .skills import SKILL_GROUPS
 
 
@@ -77,6 +77,7 @@ def home(request):
         "home.html",
         {
             "projects": projects,
+            "badges": Badge.objects.filter(is_active=True),
             "skill_groups": SKILL_GROUPS,
             "github_activity": github_activity,
             "github_error": github_error,

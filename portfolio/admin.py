@@ -2,7 +2,7 @@ from typing import ClassVar
 
 from django.contrib import admin
 
-from .models import PortfolioImage, PortfolioItem, TodoItem
+from .models import Badge, PortfolioImage, PortfolioItem, TodoItem
 
 
 class PortfolioImageInline(admin.TabularInline):
@@ -73,3 +73,18 @@ class TodoItemAdmin(admin.ModelAdmin):
     search_fields = ("text",)
     list_editable = ("completed", "show_on_chalkboard", "display_order")
     ordering = ("display_order", "created_at")
+
+
+@admin.register(Badge)
+class BadgeAdmin(admin.ModelAdmin):
+    list_display = (
+        "title",
+        "date_obtained",
+        "expiration_date",
+        "is_active",
+        "display_order",
+    )
+    list_filter = ("is_active",)
+    search_fields = ("title", "description")
+    list_editable = ("is_active", "display_order")
+    ordering = ("display_order", "title")
