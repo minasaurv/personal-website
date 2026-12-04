@@ -5,6 +5,7 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY tailwind ./tailwind
 COPY templates ./templates
+COPY static/js ./static/js
 COPY scripts ./scripts
 RUN npm run tailwind:build \
     && npm run fontawesome:copy
