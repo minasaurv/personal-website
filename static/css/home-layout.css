@@ -800,6 +800,7 @@
   .about-card { animation-delay: 0.05s; }
   .projects-card { animation-delay: 0.14s; }
   .connect-card { animation-delay: 0.21s; }
+  .badge-showcase-card,
   .github-card { animation-delay: 0.28s; }
   .skills-card { animation-delay: 0.34s; }
   .faq-card { animation-delay: 0.42s; }
