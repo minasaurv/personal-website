@@ -37,14 +37,14 @@
       <article class="showcase-article" aria-labelledby="project-{{ project.slug }}">
         <div class="showcase-media">
           <div class="showcase-frame">
-            <div class="showcase-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="showcase-frame-bar" aria-hidden="true"><span>&#8203;</span><span>&#8203;</span><span>&#8203;</span></div>
             {% if project.featured_image %}
             <img src="{{ project.featured_image.url }}" alt="{{ project.title }} thumbnail" loading="lazy">
             {% endif %}
           </div>
         </div>
         <div class="showcase-content">
-          <p class="eyebrow">{{ project.category }}{% if project.date_completed %} &middot; <time datetime="{{ project.date_completed|date:'Y-m-d' }}">{{ project.date_completed|date:"F Y" }}</time>{% endif %}</p>
+          <p class="eyebrow">{{ project.category }}{% if project.date_completed %} · <time datetime="{{ project.date_completed|date:'Y-m-d' }}">{{ project.date_completed|date:"F Y" }}</time>{% endif %}</p>
           <h2 id="project-{{ project.slug }}" class="showcase-title">{{ project.title }}</h2>
           <p class="showcase-description">{{ project.short_description }}</p>
           <div class="showcase-tags">
