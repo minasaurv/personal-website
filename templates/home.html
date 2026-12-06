@@ -36,7 +36,7 @@
         <div class="about-grid">
           <article>
             <h3 class="subheading text-teal-200">Who I am</h3>
-            <p class="body-text mb-4">Hi! I'm Mina, a Computer Science student at <a href="https://ozarkstech.edu/" target="_blank" rel="noopener noreferrer" class="inline-link">Ozarks Technical Community College<span class="sr-only"> (opens in a new tab)</span></a> and a Full Stack Developer at <a href="https://coldbrewcode.dev/" target="_blank" rel="noopener noreferrer" class="inline-link">Cold Brew Code<span class="sr-only"> (opens in a new tab)</span></a>. I'm passionate about building software that is intuitive, accessible, and enjoyable to use.</p>
+            <p class="body-text mb-4">Hi! I'm Mina, a Computer Science student at Ozarks Technical Community College and a Full Stack Developer at Cold Brew Code. I'm passionate about building software that is intuitive, accessible, and enjoyable to use.</p>
           </article>
           <article>
             <h3 class="subheading text-purple-200">What I build</h3>
@@ -44,8 +44,8 @@
           </article>
           <article>
             <h3 class="subheading text-indigo-200">Professional Experience</h3>
-            <p class="body-text mb-4">As a Full Stack Developer at <a href="https://coldbrewcode.dev/" target="_blank" rel="noopener noreferrer" class="inline-link">Cold Brew Code<span class="sr-only"> (opens in a new tab)</span></a>, I help design and develop web applications and software products as part of a small development team. My work spans full-stack development, UI/UX design, and accessibility, with an emphasis on building usable, inclusive experiences.</p>
-            <p class="body-text mb-4">At <a href="https://ozarkstech.edu/" target="_blank" rel="noopener noreferrer" class="inline-link">Ozarks Tech<span class="sr-only"> (opens in a new tab)</span></a>, I work in Web Services, contributing to the maintenance and improvement of the college's website. I've been involved in a large-scale WordPress migration involving more than 8,000 webpages, along with ongoing accessibility testing, remediation, and improvements.</p>
+            <p class="body-text mb-4">As a Full Stack Developer at Cold Brew Code, I help design and develop web applications and software products as part of a small development team. My work spans full-stack development, UI/UX design, and accessibility, with an emphasis on building usable, inclusive experiences.</p>
+            <p class="body-text mb-4">At Ozarks Tech, I work in Web Services, contributing to the maintenance and improvement of the college's website. I've been involved in a large-scale WordPress migration involving more than 8,000 webpages, along with ongoing accessibility testing, remediation, and improvements.</p>
           </article>
           <article>
             <h3 class="subheading text-fuchsia-200">Community &amp; Leadership</h3>
@@ -121,7 +121,7 @@
           </div>
         </div>
         <div class="faq-list">
-          <details class="faq"><summary>What is Cold Brew Code?</summary><p><a href="https://coldbrewcode.dev/" target="_blank" rel="noopener noreferrer" class="inline-link">Cold Brew Code<span class="sr-only"> (opens in a new tab)</span></a> is a software development company focused on delivering practical software solutions to clients. I'm involved in developing the company's web presence and helping shape its technical direction, with an emphasis on usability, maintainability, and accessibility.</p></details>
+          <details class="faq"><summary>What is Cold Brew Code?</summary><p>Cold Brew Code is a software development company focused on delivering practical software solutions to clients. I'm involved in developing the company's web presence and helping shape its technical direction, with an emphasis on usability, maintainability, and accessibility.</p></details>
           <details class="faq"><summary>What kind of projects do you enjoy working on?</summary><p>I enjoy building practical, user-focused applications that solve real-world problems. My interests include full-stack web development, UI/UX design, and creating accessible digital experiences. I especially enjoy projects that combine thoughtful design with well-structured, maintainable code.</p></details>
           <details class="faq"><summary>How do you approach learning new technologies?</summary><p>I learn by building. I enjoy experimenting with unfamiliar technologies, applying them to practical projects, and refining my work through iteration and feedback. I believe hands-on experience is one of the best ways to develop a deeper understanding of new tools and concepts.</p></details>
           <details class="faq"><summary>How do you approach web accessibility?</summary><p>I believe accessibility should be considered throughout the development process, not treated as an afterthought or just another box to check. It's about creating inclusive experiences that allow everyone to interact with technology independently and confidently. I'm continually expanding my knowledge of accessibility guidelines and best practices, with the goal of making accessibility an integral part of how I build.</p></details>
@@ -172,7 +172,7 @@
           <li class="badge-showcase-item">
             <figure class="badge-showcase-item-figure">
               {% if badge.badge_url %}
-              <a href="{{ badge.badge_url }}" target="_blank" rel="noopener noreferrer" class="badge-image-frame" aria-label="View {{ badge.title }} details (opens in a new tab)">
+              <a href="{{ badge.badge_url }}" target="_blank" rel="noopener noreferrer" class="badge-image-frame" tabindex="-1" aria-hidden="true">
                 {% if badge.image %}<img src="{{ badge.image.url }}" alt="{{ badge.image_alt_text }}" class="badge-image" width="176" height="176" loading="lazy" decoding="async">{% elif badge.image_url %}<img src="{{ badge.image_url }}" alt="{{ badge.image_alt_text }}" class="badge-image" width="176" height="176" loading="lazy" decoding="async">{% endif %}
               </a>
               {% else %}
@@ -185,7 +185,7 @@
                 {% if badge.description %}<p class="body-text">{{ badge.description }}</p>{% endif %}
                 {% if badge.date_obtained %}<p class="badge-date">Obtained: <time datetime="{{ badge.date_obtained|date:'Y-m-d' }}">{{ badge.date_obtained|date:"F j, Y" }}</time></p>{% endif %}
                 {% if badge.expiration_date %}<p class="badge-date">Expires: <time datetime="{{ badge.expiration_date|date:'Y-m-d' }}">{{ badge.expiration_date|date:"F j, Y" }}</time></p>{% endif %}
-                {% if badge.badge_url %}<a href="{{ badge.badge_url }}" target="_blank" rel="noopener noreferrer" class="text-link">View details <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a>{% endif %}
+                {% if badge.badge_url %}<a href="{{ badge.badge_url }}" target="_blank" rel="noopener noreferrer" class="text-link">View details <span aria-hidden="true">→</span><span class="sr-only"> for {{ badge.title }} (opens in a new tab)</span></a>{% endif %}
               </figcaption>
             </figure>
           </li>
@@ -212,7 +212,6 @@
         {% else %}
         <p class="body-text">No recent public activity.</p>
         {% endif %}
-        <a href="https://github.com/MinasaurV" target="_blank" rel="noopener noreferrer" class="text-link github-profile">{% icon "github" %} View GitHub Profile <span aria-hidden="true">→</span></a>
       </section>
     </aside>
   </div>
