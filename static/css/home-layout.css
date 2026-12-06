@@ -1023,23 +1023,24 @@
 }
 
 .showcase-frame-bar {
-  display: flex;
-  gap: 0.4rem;
-  padding: 0.6rem 0.85rem;
+  height: 1.8rem;
   border-bottom: 1px solid rgba(196, 181, 253, 0.14);
   background: rgba(30, 20, 72, 0.8);
 }
 
-.showcase-frame-bar span {
+/* Decorative window dots drawn with CSS so there is no text content to contrast-check */
+.showcase-frame-bar::before {
+  content: "";
+  display: block;
   width: 0.6rem;
   height: 0.6rem;
+  margin: 0.6rem 0 0 0.85rem;
   border-radius: 9999px;
-  background: rgba(196, 181, 253, 0.4);
+  background: #ff5f56;
+  box-shadow:
+    1rem 0 0 #ffbd2e,
+    2rem 0 0 #27c93f;
 }
-
-.showcase-frame-bar span:nth-child(1) { background: #ff5f56; }
-.showcase-frame-bar span:nth-child(2) { background: #ffbd2e; }
-.showcase-frame-bar span:nth-child(3) { background: #27c93f; }
 
 .showcase-frame img {
   display: block;
