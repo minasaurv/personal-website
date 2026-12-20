@@ -765,7 +765,7 @@ main:focus {
   text-align: right;
 }
 
-.chalkboard-card {
+.todo-card {
   border: 1px solid rgba(196, 181, 253, 0.14);
   background:
     linear-gradient(rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0)),
@@ -776,23 +776,23 @@ main:focus {
     inset 0 0 0 6px rgba(196, 181, 253, 0.08);
 }
 
-.chalkboard-heading {
+.todo-heading {
   margin-bottom: 0.85rem;
   text-align: center;
 }
 
-.chalkboard-heading .eyebrow {
+.todo-heading .eyebrow {
   color: #bbf7d0;
 }
 
-.chalkboard-heading .section-heading {
+.todo-heading .section-heading {
   margin: 0.15rem 0 0;
   color: #f0fdf4;
   font-family: "Segoe Print", "Bradley Hand", cursive;
   text-shadow: 0 2px 12px rgba(240, 253, 244, 0.12);
 }
 
-.chalkboard-list {
+.todo-list {
   display: grid;
   gap: 0.55rem;
   margin: 0;
@@ -804,7 +804,7 @@ main:focus {
   line-height: 1.45;
 }
 
-.chalkboard-list li {
+.todo-list li {
   display: grid;
   grid-template-columns: 1.35rem minmax(0, 1fr);
   align-items: start;
@@ -812,18 +812,18 @@ main:focus {
   overflow-wrap: anywhere;
 }
 
-.chalkboard-mark {
+.todo-mark {
   color: #bbf7d0;
   text-align: center;
 }
 
-.chalkboard-list li.completed {
+.todo-list li.completed {
   color: rgba(240, 253, 244, 0.48);
   text-decoration: line-through;
   text-decoration-thickness: 1px;
 }
 
-.chalkboard-empty {
+.todo-empty {
   margin: 0;
   color: rgba(240, 253, 244, 0.66);
   font-family: "Segoe Print", "Bradley Hand", cursive;
@@ -840,7 +840,7 @@ main:focus {
   .about-card { order: 1; }
   .connect-card { order: 2; }
   .projects-card { order: 3; }
-  .chalkboard-card { order: 4; }
+  .todo-card { order: 4; }
   .github-card { order: 5; }
   .skills-card { order: 6; }
   .faq-card { order: 7; }

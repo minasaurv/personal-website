@@ -171,21 +171,21 @@
     </div>
 
     <aside class="home-secondary" aria-label="Profile sidebar">
-      <section class="chalkboard-card content-card animate-fade-in delay-300" aria-labelledby="todo-heading">
-        <div class="chalkboard-heading">
+      <section class="todo-card content-card animate-fade-in delay-300" aria-labelledby="todo-heading">
+        <div class="todo-heading">
           <h2 id="todo-heading" class="section-heading">What I'm Working On</h2>
         </div>
         {% if todo_items %}
-        <ul class="chalkboard-list">
+        <ul class="todo-list">
           {% for item in todo_items %}
           <li class="{% if item.completed %}completed{% endif %}">
-            <span class="chalkboard-mark" aria-hidden="true">{% if item.completed %}✓{% else %}○{% endif %}</span>
+            <span class="todo-mark" aria-hidden="true">{% if item.completed %}✓{% else %}○{% endif %}</span>
             <span>{{ item.text }}</span>
           </li>
           {% endfor %}
         </ul>
         {% else %}
-        <p class="chalkboard-empty">The board is clear.</p>
+        <p class="todo-empty">The board is clear.</p>
         {% endif %}
       </section>
 

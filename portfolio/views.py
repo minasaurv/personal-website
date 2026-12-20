@@ -97,7 +97,7 @@ def home(request):
             "github_contributions": github_contributions,
             "github_error": github_error,
             "todo_items": TodoItem.objects.filter(
-                show_on_chalkboard=True,
+                show_on_todo=True,
             )[:8],
         },
     )

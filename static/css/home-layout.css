@@ -107,7 +107,7 @@
 .skills-card { grid-column: 1; grid-row: 3; }
 .faq-card { grid-column: 1; grid-row: 4; }
 .connect-card { grid-column: 2; grid-row: 1; }
-.chalkboard-card { grid-column: 2; grid-row: 2; }
+.todo-card { grid-column: 2; grid-row: 2; }
 
 .card-heading-row {
   display: flex;
@@ -436,7 +436,7 @@
   text-align: right;
 }
 
-.chalkboard-card {
+.todo-card {
   overflow: hidden;
   border: 1px solid var(--glass-border);
   border-radius: 0.75rem;
@@ -446,7 +446,7 @@
   backdrop-filter: blur(18px);
 }
 
-.chalkboard-heading {
+.todo-heading {
   position: relative;
   display: flex;
   align-items: center;
@@ -459,7 +459,7 @@
   text-align: left;
 }
 
-.chalkboard-heading .section-heading {
+.todo-heading .section-heading {
   margin: 0;
   color: #f5f3ff;
   font-family: ui-sans-serif, system-ui, sans-serif;
@@ -471,7 +471,7 @@
   text-shadow: none;
 }
 
-.chalkboard-heading::before {
+.todo-heading::before {
   content: "";
   position: absolute;
   left: 1rem;
@@ -484,7 +484,7 @@
     1.36rem 0 0 #27c93f;
 }
 
-.chalkboard-list {
+.todo-list {
   display: grid;
   gap: 0;
   margin: 0;
@@ -496,7 +496,7 @@
   line-height: 1.5;
 }
 
-.chalkboard-list li {
+.todo-list li {
   display: grid;
   grid-template-columns: 1.25rem minmax(0, 1fr);
   align-items: center;
@@ -507,18 +507,18 @@
   overflow-wrap: anywhere;
 }
 
-.chalkboard-mark {
+.todo-mark {
   color: #5eead4;
   text-align: center;
 }
 
-.chalkboard-list li.completed {
+.todo-list li.completed {
   color: rgba(237, 233, 254, 0.48);
   text-decoration: line-through;
   text-decoration-thickness: 1px;
 }
 
-.chalkboard-empty {
+.todo-empty {
   margin: 0;
   padding: 0.75rem 0;
   color: rgba(237, 233, 254, 0.64);
@@ -809,7 +809,7 @@
   .connect-card { order: 2; }
   .badge-showcase-card { order: 2; }
   .projects-card { order: 3; }
-  .chalkboard-card { order: 4; }
+  .todo-card { order: 4; }
   .skills-card { order: 6; }
   .faq-card { order: 7; }
 }

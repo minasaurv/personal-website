@@ -65,13 +65,13 @@ class TodoItemAdmin(admin.ModelAdmin):
     list_display = (
         "text",
         "completed",
-        "show_on_chalkboard",
+        "show_on_todo",
         "display_order",
         "updated_at",
     )
-    list_filter = ("completed", "show_on_chalkboard")
+    list_filter = ("completed", "show_on_todo")
     search_fields = ("text",)
-    list_editable = ("completed", "show_on_chalkboard", "display_order")
+    list_editable = ("completed", "show_on_todo", "display_order")
     ordering = ("display_order", "created_at")
 
 

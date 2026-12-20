@@ -74,9 +74,9 @@ class PortfolioImage(models.Model):
 class TodoItem(models.Model):
     text = models.CharField(max_length=180)
     completed = models.BooleanField(default=False)
-    show_on_chalkboard = models.BooleanField(
+    show_on_todo = models.BooleanField(
         default=True,
-        help_text="Show this item on the homepage chalkboard.",
+        help_text="Show this item on the homepage todo list.",
     )
     display_order = models.PositiveIntegerField(default=100)
     created_at = models.DateTimeField(auto_now_add=True)
