@@ -53,6 +53,30 @@
             <p class="body-text mb-4">Previously, I served as President of <a href="https://www.tech2gether.net/" target="_blank" rel="noopener noreferrer" class="inline-link">Tech2Gether<span class="sr-only"> (opens in a new tab)</span></a> and as Website Project Lead, contributing to the organization's online presence and leading the officer team to successfully plan and execute monthly meetings, workshops, and fundraisers.</p>
           </article>
         </div>
+        {% if github_error or github_contributions %}
+        <div class="github-activity">
+          <h3 class="subheading text-teal-200">GitHub activity</h3>
+          {% if github_error %}
+          <p class="text-yellow-300">{{ github_error }}</p>
+          {% else %}
+          <div class="heatmap" role="img" aria-label="GitHub contribution heatmap{% if github_contributions.total %}: {{ github_contributions.total }} contributions in the last year{% endif %}">
+            {% for week in github_contributions.weeks %}
+            <div class="heatmap-week" aria-hidden="true">
+              {% for day in week %}
+              {% if day %}<span class="heatmap-day heatmap-level-{{ day.level }}" title="{{ day.label }}"></span>{% else %}<span class="heatmap-day heatmap-empty"></span>{% endif %}
+              {% endfor %}
+            </div>
+            {% endfor %}
+          </div>
+          <div class="heatmap-footer">
+            {% if github_contributions.total %}<span>{{ github_contributions.total }} contributions in the last year</span>{% endif %}
+            <span class="heatmap-legend" aria-hidden="true">Less
+              <span class="heatmap-day heatmap-level-0"></span><span class="heatmap-day heatmap-level-1"></span><span class="heatmap-day heatmap-level-2"></span><span class="heatmap-day heatmap-level-3"></span><span class="heatmap-day heatmap-level-4"></span>
+              More</span>
+          </div>
+          {% endif %}
+        </div>
+        {% endif %}
       </section>
 
       <section class="content-card projects-card animate-fade-in delay-200" aria-labelledby="projects-heading">
@@ -208,26 +232,6 @@
         </ul>
       </section>
       {% endif %}
-
-      <section class="content-card github-card animate-fade-in delay-300" aria-labelledby="github-heading">
-        <p class="eyebrow">Recent activity</p>
-        <h2 id="github-heading" class="section-heading text-indigo-300">GitHub Activity</h2>
-        {% if github_error %}
-        <p class="text-yellow-300">{{ github_error }}</p>
-        {% elif github_activity %}
-        <ul class="github-list">
-          {% for event in github_activity %}
-          <li class="github-item">
-            <a href="{{ event.repo_url }}" target="_blank" rel="noopener noreferrer" class="github-repo">{{ event.repo_name }} <span class="sr-only">(opens in a new tab)</span></a>
-            <span class="github-type">{{ event.type }}</span>
-            <time class="github-time">{{ event.relative }}</time>
-          </li>
-          {% endfor %}
-        </ul>
-        {% else %}
-        <p class="body-text">No recent public activity.</p>
-        {% endif %}
-      </section>
     </aside>
   </div>
 </main>

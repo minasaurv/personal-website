@@ -108,7 +108,6 @@
 .faq-card { grid-column: 1; grid-row: 4; }
 .connect-card { grid-column: 2; grid-row: 1; }
 .chalkboard-card { grid-column: 2; grid-row: 2; }
-.github-card { grid-column: 2; grid-row: 3; }
 
 .card-heading-row {
   display: flex;
@@ -263,7 +262,6 @@
 }
 
 .project-feature-list,
-.github-list,
 .faq-list {
   display: grid;
   gap: 0.75rem;
@@ -379,88 +377,60 @@
   border-color: rgba(199, 210, 254, 0.32);
 }
 
-.github-list {
-  margin-bottom: 1rem;
-}
-
-.github-item {
-  position: relative;
+.heatmap {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.2rem 0.75rem;
-  align-items: center;
-  transition:
-    transform 0.2s,
-    border-color 0.2s,
-    box-shadow 0.2s;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 3px;
+  margin-bottom: 0.75rem;
 }
 
-.github-item:hover,
-.github-item:focus-within {
-  transform: translateY(-2px);
-  border-color: rgba(94, 234, 212, 0.4);
-  box-shadow:
-    0 14px 30px rgba(3, 7, 18, 0.4),
-    0 0 20px rgba(45, 212, 191, 0.14);
+.github-activity {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--glass-border);
 }
 
-.github-repo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
+.heatmap-week {
+  display: grid;
+  grid-template-rows: repeat(7, auto);
+  gap: 3px;
 }
 
-.github-repo:focus-visible {
-  outline: none;
-}
-
-.github-item:has(.github-repo:focus-visible) {
-  outline: 2px solid #99f6e4;
-  outline-offset: 2px;
-}
-
-.github-item:hover .github-repo {
-  color: #99f6e4;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .github-item {
-    transition: none;
-  }
-
-  .github-item:hover,
-  .github-item:focus-within {
-    transform: none;
-  }
-}
-
-.github-repo {
+.heatmap-day {
+  display: inline-block;
+  aspect-ratio: 1;
   min-width: 0;
-  grid-row: 1 / span 2;
-  overflow-wrap: anywhere;
-  color: white;
-  font-size: 0.875rem;
-  font-weight: 700;
+  border-radius: 2px;
+  background: rgba(165, 180, 252, 0.1);
 }
 
-.github-repo:hover {
-  color: #c4b5fd;
-}
+.heatmap-empty { background: transparent; }
+.heatmap-level-1 { background: #134e4a; }
+.heatmap-level-2 { background: #0f766e; }
+.heatmap-level-3 { background: #14b8a6; }
+.heatmap-level-4 { background: #99f6e4; }
 
-.github-type {
+.heatmap-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
   color: #a5b4fc;
   font-size: 0.75rem;
-  text-align: right;
 }
 
-.github-time {
-  color: #99f6e4;
-  font-size: 0.7rem;
-  text-align: right;
+.heatmap-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
 }
 
-.github-profile {
+.heatmap-legend .heatmap-day {
+  width: 0.7rem;
+}.github-profile {
   display: inline-block;
   width: 100%;
   text-align: right;
@@ -818,8 +788,7 @@
   .about-card { animation-delay: 0.05s; }
   .projects-card { animation-delay: 0.14s; }
   .connect-card { animation-delay: 0.21s; }
-  .badge-showcase-card,
-  .github-card { animation-delay: 0.28s; }
+  .badge-showcase-card { animation-delay: 0.28s; }
   .skills-card { animation-delay: 0.34s; }
   .faq-card { animation-delay: 0.42s; }
 }
@@ -841,7 +810,6 @@
   .badge-showcase-card { order: 2; }
   .projects-card { order: 3; }
   .chalkboard-card { order: 4; }
-  .github-card { order: 5; }
   .skills-card { order: 6; }
   .faq-card { order: 7; }
 }
