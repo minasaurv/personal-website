@@ -95,20 +95,6 @@
   gap: 1.5rem;
 }
 
-.home-layout > .content-card {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  min-width: 0;
-}
-
-.about-card { grid-column: 1; grid-row: 1; }
-.projects-card { grid-column: 1; grid-row: 2; }
-.skills-card { grid-column: 1; grid-row: 3; }
-.faq-card { grid-column: 1; grid-row: 4; }
-.connect-card { grid-column: 2; grid-row: 1; }
-.todo-card { grid-column: 2; grid-row: 2; }
-
 .card-heading-row {
   display: flex;
   align-items: end;
@@ -430,10 +416,6 @@
 
 .heatmap-legend .heatmap-day {
   width: 0.7rem;
-}.github-profile {
-  display: inline-block;
-  width: 100%;
-  text-align: right;
 }
 
 .todo-card {
@@ -634,8 +616,7 @@
   gap: 0.75rem;
 }
 
-.error-primary-action,
-.error-secondary-action {
+.error-primary-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -664,20 +645,7 @@
   box-shadow: 0 14px 30px rgba(67, 56, 202, 0.34);
 }
 
-.error-secondary-action {
-  border: 1px solid rgba(94, 234, 212, 0.22);
-  background: rgba(15, 23, 42, 0.64);
-  color: #ccfbf1;
-}
-
-.error-secondary-action:hover {
-  transform: translateY(-2px);
-  border-color: rgba(94, 234, 212, 0.38);
-  background: rgba(15, 118, 110, 0.18);
-}
-
-.error-primary-action:focus-visible,
-.error-secondary-action:focus-visible {
+.error-primary-action:focus-visible {
   outline: 3px solid #67e8f9;
   outline-offset: 3px;
 }
@@ -696,8 +664,7 @@
     flex-direction: column;
   }
 
-  .error-primary-action,
-  .error-secondary-action {
+  .error-primary-action {
     width: 100%;
   }
 }
