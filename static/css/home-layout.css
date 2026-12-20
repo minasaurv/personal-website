@@ -326,7 +326,7 @@
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
@@ -339,8 +339,26 @@
 }
 
 .skills-grid .subheading {
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.35rem;
   text-align: center;
+}
+
+.expertise-description {
+  margin-bottom: 0.75rem;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.expertise-line {
+  text-align: center;
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+
+.expertise-line + .expertise-line {
+  margin-top: 0.4rem;
 }
 
 .connect-list {

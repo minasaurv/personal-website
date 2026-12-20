@@ -99,17 +99,32 @@
       <section class="content-card skills-card animate-fade-in delay-400" aria-labelledby="skills-heading">
         <div class="card-heading-row">
           <div>
-            <p class="eyebrow">Toolkit</p>
-            <h2 id="skills-heading" class="section-heading text-teal-300">Skills &amp; Tools</h2>
+            <p class="eyebrow">Capabilities</p>
+            <h2 id="skills-heading" class="section-heading text-teal-300">Technical Expertise</h2>
           </div>
         </div>
         <div class="skills-grid">
-          {% for group in skill_groups %}
           <div>
-            <h3 class="subheading {% cycle 'text-purple-200' 'text-teal-200' 'text-indigo-200' 'text-pink-200' 'text-green-200' 'text-fuchsia-200' %}">{{ group.title }}</h3>
-            <div class="skill-list">{% for skill in group.skills %}<span class="skill-tag">{{ skill }}</span>{% endfor %}</div>
+            <h3 class="subheading text-purple-200">Software Development</h3>
+            <p class="expertise-description">Developing full-stack applications across frontend and backend systems.</p>
+            <p class="expertise-line">C#, Python, JavaScript, HTML, CSS</p>
+            <p class="expertise-line">ASP.NET, Django, React, Vue.js, Node.js</p>
           </div>
-          {% endfor %}
+          <div>
+            <h3 class="subheading text-teal-200">Accessibility &amp; Inclusive Design</h3>
+            <p class="expertise-description">Designing and testing interfaces that work for everyone.</p>
+            <p class="expertise-line">WCAG 2.2, WAI-ARIA, Accessible UI/UX, Accessible Markup, Manual & Automated Accessibility Testing</p>
+          </div>
+          <div>
+            <h3 class="subheading text-indigo-200">Data &amp; Infrastructure</h3>
+            <p class="expertise-description">Designing data systems and maintaining reliable application infrastructure.</p>
+            <p class="expertise-line">PostgreSQL, MySQL, SQL Server, MongoDB, Redis, NGINX, Ubuntu, Cloudflare</p>
+          </div>
+          <div>
+            <h3 class="subheading text-pink-200">Design &amp; Collaboration</h3>
+            <p class="expertise-description">Planning, prototyping, and collaborating across design and development workflows.</p>
+            <p class="expertise-line">Figma, Miro, Git, GitHub, Wrike</p>
+          </div>
         </div>
       </section>
 
