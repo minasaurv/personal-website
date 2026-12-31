@@ -771,14 +771,6 @@
   .home-secondary {
     display: contents;
   }
-
-  .about-card { order: 1; }
-  .connect-card { order: 2; }
-  .badge-showcase-card { order: 2; }
-  .projects-card { order: 3; }
-  .todo-card { order: 4; }
-  .skills-card { order: 6; }
-  .faq-card { order: 7; }
 }
 
 @media (max-width: 640px) {
