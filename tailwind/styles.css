@@ -206,22 +206,6 @@ main:focus {
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
-}
-
-.pronouns:hover,
-.pronouns:focus-visible {
-  transform: translateY(-2px);
-  box-shadow:
-    0 12px 28px rgba(0, 0, 0, 0.3),
-    0 0 20px rgba(245, 169, 184, 0.28);
-}
-
-.pronouns:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
 }
 
 .content-card {
